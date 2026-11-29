@@ -30,8 +30,19 @@ app.use((req, res, next) => {
 });
 
 // Page-visit log (10 Nov 2026), same as news and events: one row per page view in
-// public.site_visits, read through metrics.site_traffic. Page, utm tags and referring domain
-// only: no IP, no user agent. Fire-and-forget; a logging failure never touches the page.
+// public.site_visits, read through metrics.site_traffic. Page, utm tags, referring domain and a
+// bot flag: no IP, no user agent. Fire-and-forget; a logging failure never touches the page.
+// Bot filter (29 Nov 2026): classify on arrival, store only a flag and a short reason, never the
+// user agent. Crawlers had swamped the log (news peaked 01-05 UK time across many articles).
+const BOT_UA = /(bot|crawl|spider|slurp|bingpreview|facebookexternalhit|embedly|preview|headless|phantomjs|lighthouse|pingdom|uptime|monitor|statuscake|python|curl|wget|httpclient|go-http|axios|node-fetch|undici|okhttp|java\/|libwww|scrapy|ahrefs|semrush|mj12|petalbot|bytespider|gptbot|claude|ccbot|perplexity|amazonbot|applebot|yandex|baidu|duckduck|seoagent)/i;
+function botReason(req) {
+  const ua = String(req.headers['user-agent'] || '');
+  if (!ua) return 'no-ua';
+  const m = ua.match(BOT_UA);
+  if (m) return 'ua:' + m[1].toLowerCase().slice(0, 30);
+  if (!req.headers['accept-language']) return 'no-lang';
+  return null;
+}
 app.use((req, _res, next) => {
   next();
   const url = (process.env.SUPABASE_URL || '').replace(/\/$/, '');
@@ -41,10 +52,11 @@ app.use((req, _res, next) => {
   let referrer_host = null;
   try { referrer_host = req.headers.referer ? new URL(String(req.headers.referer)).hostname : null; } catch {}
   const cut = (v) => (typeof v === 'string' && v ? v.slice(0, 120) : null);
+  const bot = botReason(req);
   fetch(`${url}/rest/v1/site_visits`, {
     method: 'POST',
     headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-    body: JSON.stringify({ site: 'voices', path: req.path.slice(0, 300), utm_source: cut(req.query.utm_source), utm_medium: cut(req.query.utm_medium), utm_campaign: cut(req.query.utm_campaign), referrer_host }),
+    body: JSON.stringify({ site: 'voices', path: req.path.slice(0, 300), utm_source: cut(req.query.utm_source), utm_medium: cut(req.query.utm_medium), utm_campaign: cut(req.query.utm_campaign), referrer_host, is_bot: bot !== null, bot_reason: bot }),
   }).catch((e) => console.error('[visits] log failed:', e?.message || e));
 });
 
