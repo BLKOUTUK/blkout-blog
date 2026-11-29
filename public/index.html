@@ -1125,102 +1125,10 @@
   </div>
 
   <!-- Footer -->
-  <footer class="footer">
-    <div class="footer-container">
-      <div class="footer-grid">
-        <!-- About -->
-        <div class="footer-section">
-          <h3>BLKOUT Voices</h3>
-          <p>
-            Liberation narratives, views, perspectives and new writing from our community.
-            A platform for Black queer voices to be heard, celebrated, and amplified.
-          </p>
-        </div>
-
-        <!-- Quick Links -->
-        <div class="footer-section">
-          <h4>Quick Links</h4>
-          <ul class="footer-links">
-            <li><a href="https://blkoutuk.com">Main Platform</a></li>
-            <li><a href="https://blkoutuk.com/about">About Us</a></li>
-            <li><a href="https://blkoutuk.com/governance">Governance</a></li>
-            <li><a href="https://news.blkoutuk.com">Newsroom</a></li>
-            <li><a href="https://events.blkoutuk.com">What's On</a></li>
-          </ul>
-        </div>
-
-        <!-- Resources -->
-        <div class="footer-section">
-          <h4>Resources</h4>
-          <ul class="footer-links">
-            <li><button onclick="toggleAdmin()">Submit an Article</button></li>
-            <li><a href="https://blkoutuk.com">Writing Guidelines</a></li>
-            <li><a href="https://blkoutuk.com">Community Standards</a></li>
-            <li><a href="https://blkoutuk.com">Support Us</a></li>
-          </ul>
-        </div>
-
-        <!-- Connect -->
-        <div class="footer-section">
-          <h4>Connect</h4>
-          <div class="footer-social">
-            <a href="https://twitter.com/blkoutuk" aria-label="Twitter" target="_blank" rel="noopener noreferrer">𝕏</a>
-            <a href="https://instagram.com/blkoutuk" aria-label="Instagram" target="_blank" rel="noopener noreferrer">IG</a>
-            <a href="mailto:voices@blkout.uk" aria-label="Email">✉</a>
-          </div>
-          <p>voices@blkout.uk</p>
-        </div>
-      </div>
-
-      <!-- Newsletter Signup -->
-      <div class="footer-section" style="grid-column: 1 / -1; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(255, 255, 255, 0.1);">
-        <div style="max-w-2xl; margin: 0 auto; text-align: center;">
-          <h4 style="font-size: 1.25rem; margin-bottom: 1rem; color: #ffd700;">Stay Connected</h4>
-          <p style="margin-bottom: 1.5rem; color: rgba(229, 229, 229, 0.7);">
-            Get the latest voices, stories, and community updates delivered to your inbox.
-          </p>
-          <form id="newsletterForm" style="display: flex; flex-direction: column; gap: 1rem; max-width: 500px; margin: 0 auto;">
-            <input
-              type="email"
-              id="newsletter-email"
-              placeholder="Enter your email"
-              required
-              style="padding: 0.875rem; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 8px; color: #e5e5e5; font-size: 1rem; font-family: inherit;"
-            />
-            <button
-              type="submit"
-              id="newsletter-btn"
-              style="padding: 0.875rem; background: #ffd700; color: #000; border: none; border-radius: 8px; font-size: 1rem; font-weight: 700; cursor: pointer; text-transform: uppercase; letter-spacing: 0.05em; transition: all 0.3s;"
-              onmouseover="this.style.background='#ffed4e'; this.style.transform='translateY(-2px)'"
-              onmouseout="this.style.background='#ffd700'; this.style.transform='translateY(0)'"
-            >
-              Subscribe
-            </button>
-            <p id="newsletter-message" style="font-size: 0.875rem; margin-top: 0.5rem; display: none;"></p>
-          </form>
-        </div>
-      </div>
-
-      <!-- Bottom Bar -->
-      <div class="footer-bottom">
-        <p>
-          Made with <span class="footer-heart">♥</span> by the BLKOUT Community
-        </p>
-        <div class="footer-bottom-links">
-          <a href="https://blkoutuk.com">Privacy</a>
-          <a href="https://blkoutuk.com">Terms</a>
-          <a href="https://blkoutuk.com">Accessibility</a>
-        </div>
-        <p>
-          © <span id="currentYear"></span> BLKOUT. Liberation through technology.
-        </p>
-      </div>
-    </div>
-  </footer>
 
   <script>
     // Set current year
-    document.getElementById('currentYear').textContent = new Date().getFullYear();
+    var cy = document.getElementById('currentYear'); if (cy) cy.textContent = new Date().getFullYear();
 
     // Newsletter signup handler
     const newsletterForm = document.getElementById('newsletterForm');
@@ -1862,9 +1770,11 @@
   </script>
 <!-- constellation-nav:start (source: blkout/platform/packages/constellation-nav/fragment.html; sync with sync.mjs, don't edit in place) -->
 <footer id="constellation-nav" aria-label="The BLKOUT constellation">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap">
 <style>
-#constellation-nav{background:#0a0a14;color:#f5f1e8;font-family:'Work Sans',system-ui,-apple-system,'Segoe UI',sans-serif;padding:2.25rem 1.25rem 1.75rem;border-top:1px solid rgba(212,175,55,.35);line-height:1.45;text-align:left}
+#constellation-nav{background:#0a0a14;color:#f5f1e8;font-family:'Work Sans',system-ui,-apple-system,'Segoe UI',sans-serif;font-weight:400;font-style:normal;letter-spacing:normal;background-image:none;position:relative;isolation:isolate;z-index:1;padding:2.25rem 1.25rem 1.75rem;border-top:1px solid rgba(212,175,55,.35);line-height:1.45;text-align:left}
 #constellation-nav *{box-sizing:border-box}
+#constellation-nav a{text-decoration:none;border:0}
 #constellation-nav a:focus-visible{outline:2px solid #FFD700;outline-offset:3px}
 #constellation-nav .cx-wrap{max-width:72rem;margin:0 auto}
 #constellation-nav .cx-kicker{margin:0 0 1rem;font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.6875rem;letter-spacing:.3em;text-transform:uppercase;color:#D4AF37;font-weight:500}
@@ -1880,7 +1790,8 @@
 #constellation-nav .cx-legal p{margin:0}
 #constellation-nav .cx-links{list-style:none;margin:0 0 .85rem;padding:0;display:flex;flex-wrap:wrap;gap:.4rem .8rem;font-size:.8rem}
 #constellation-nav .cx-links a{color:rgba(245,241,232,.85);text-decoration:none;font-weight:400}
-#constellation-nav .cx-legal a{color:#a8a195}
+#constellation-nav .cx-legal p a{color:#a8a195;text-decoration:underline}
+#constellation-nav .cx-links a{text-decoration:none}
 #constellation-nav .cx-legal a:hover,#constellation-nav .cx-legal a:focus{color:#FFD700;text-decoration:underline}
 </style>
 <div class="cx-wrap">
@@ -1898,7 +1809,7 @@
 <li><a href="https://oomf.blkoutuk.com/">BLKOUT Heroes</a><span>An interactive Afrofuturist comic</span></li>
 <li><a href="https://blkouthub.com/">BLKOUTHUB</a><span>The members' space</span></li>
 </ul>
-<p class="cx-kicker">BLKOUT Local: 15 doors open so far</p>
+<p class="cx-kicker">BLKOUT Local: 15 doors open so&nbsp;far</p>
 <ul class="cx-doors">
 <li><a href="https://events.blkoutuk.com/birmingham/">Birmingham</a></li>
 <li><a href="https://events.blkoutuk.com/brent/">Brent</a></li>
