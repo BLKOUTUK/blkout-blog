@@ -13,6 +13,9 @@ const app = express();
 const PORT = process.env.PORT || 3001;
 // Shared constellation footer: a verbatim copy of packages/constellation-nav/fragment.html,
 // refreshed by that package's sync.py. Read once at startup, appended to every article page.
+// Publisher = BLKOUT's Organization node on blkoutuk.com (same @id), so every site joins one entity.
+// The full node (descriptor, sameAs) is in public/index.html's JSON-LD.
+const PUBLISHER = { '@type': 'Organization', '@id': 'https://blkoutuk.com/#org', name: 'BLKOUT UK', url: 'https://blkoutuk.com', logo: 'https://blkoutuk.com/blkout-logo.png' };
 const CONSTELLATION = require('fs').readFileSync(require('path').join(__dirname, 'constellation-nav.html'), 'utf8').trim();
 
 // Middleware
@@ -170,7 +173,7 @@ app.get('/articles/:slug', async (req, res) => {
   description,
   image,
   author: { '@type': author === 'BLKOUT UK' ? 'Organization' : 'Person', name: author },
-  publisher: { '@type': 'Organization', name: 'BLKOUT UK', url: 'https://blkoutuk.com' },
+  publisher: PUBLISHER,
   datePublished: data.published_at || undefined,
   dateModified: data.updated_at || data.published_at || undefined,
   mainEntityOfPage: url,
@@ -683,7 +686,7 @@ app.get('/videos', async (req, res) => {
             uploadDate: f.uploaded, duration: f.duration,
             embedUrl: `https://www.youtube-nocookie.com/embed/${f.youtube}`,
             contentUrl: `https://www.youtube.com/watch?v=${f.youtube}`,
-            publisher: { '@type': 'Organization', name: 'BLKOUT UK', url: 'https://blkoutuk.com' },
+            publisher: PUBLISHER,
           },
         };
       }),
